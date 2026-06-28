@@ -26,7 +26,7 @@ class CoordinateCountry(AbcGetFly):
                 url=self.__url, headers=self.__headers, params=self.__params, timeout=15
             )
             if response.status_code == 200:
-                return response.json()[0].get("boundingbox")
+                return response.json()[0].get("boundingbox", [])
             else:
                 return []
         except requests.RequestException:
@@ -39,7 +39,7 @@ class Aircraft(AbcGetFly):
     """Метод для получения самолетов в воздушном пространстве странны
     по указанным координатам"""
 
-    __slots__ = ("url", "lamin", "lamax", "lomin", "lomax")
+    __slots__ = ("__url", "lamin", "lamax", "lomin", "lomax")
 
     def __init__(self, lamin=None, lamax=None, lomin=None, lomax=None):
         self.__url = "https://opensky-network.org/api/states/all?"
@@ -70,7 +70,7 @@ class Aircraft(AbcGetFly):
         try:
             response = requests.get(url=self.__url, params=params, timeout=15)
             if response.status_code == 200:
-                return response.json().get("states")
+                return response.json().get("states", [])
             else:
                 return []
         except requests.RequestException:
