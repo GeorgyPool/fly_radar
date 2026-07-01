@@ -1,5 +1,5 @@
-from src.recording_to_class_plane import recording_plane
 from src.plane import Plane
+from src.recording_to_class_plane import recording_plane
 
 
 def test_correct_recording(list_of_list):

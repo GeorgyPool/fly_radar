@@ -134,7 +134,7 @@ def bad_index():
     ]
 
 
-"""fixture для test_plane_info.py"""
+"""fixture для test_plane_info.py и test_json_saver.py"""
 
 
 @pytest.fixture
