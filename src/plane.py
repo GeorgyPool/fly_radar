@@ -48,7 +48,7 @@ class PlaneInfo:
             return set_speed
 
         else:
-            minimum = [x for x in clear_list if x.speed > float(speed_limit)]
+            minimum = [x for x in clear_list if float(x.speed) > float(speed_limit)]
             set_speed = sorted(minimum, key=lambda x: x.speed, reverse=True)
             return set_speed
 
@@ -63,6 +63,6 @@ class PlaneInfo:
             return set_height
 
         else:
-            minimum = [x for x in clear_list if x.height > float(limit_height)]
+            minimum = [x for x in clear_list if float(x.height) > float(limit_height)]
             set_height = sorted(minimum, key=lambda x: x.height, reverse=True)
             return set_height

@@ -44,7 +44,7 @@ class JsonSave(AbcJsonSave):
         except json.JSONDecodeError:
             return []
 
-        country_user = [x for x in load if x["Страна регистрации"] == country]
+        country_user = [x for x in load if country in x["Страна регистрации"]]
         if country_user:
             return country_user
         else:
@@ -63,10 +63,3 @@ class JsonSave(AbcJsonSave):
 
         with open(path, "w", encoding="utf-8") as new_recording:
             json.dump(del_info_about, new_recording, indent=4, ensure_ascii=False)
-
-
-test = JsonSave()
-test.delite_json_plane("../data/plane.json", "9144")
-
-with open("../data/plane.json", "r", encoding="utf-8") as r:
-    print(r.read())
