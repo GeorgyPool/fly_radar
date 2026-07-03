@@ -26,7 +26,12 @@ class CoordinateCountry(AbcGetFly):
                 url=self.__url, headers=self.__headers, params=self.__params, timeout=15
             )
             if response.status_code == 200:
-                return response.json()[0].get("boundingbox", [])
+                try:
+                    data = response.json()[0].get("boundingbox", [])
+                    return data
+                except IndexError as e:
+                    print(e, f"{CoordinateCountry.__name__}")
+                    return []
             else:
                 return []
         except requests.RequestException:

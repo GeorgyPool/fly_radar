@@ -11,7 +11,7 @@ class Plane:
         self.height = height
         Plane.counter_plane += 1
 
-    def __str__(self)->str:
+    def __str__(self) -> str:
         return (
             f"Позывной: {self.nick_name}, Страна регистрации: {self.country}, "
             f"Скорость: {self.speed}, Высота: {self.height}"
@@ -24,10 +24,10 @@ class PlaneInfo:
     def __init__(self, aero_list: list):
         self.__aero_list = aero_list
 
-    def __repr__(self)->str:
+    def __repr__(self) -> str:
         return f"{type(self.__aero_list)}"
 
-    def get_info(self)->str:
+    def get_info(self) -> str:
         """Возвращает информацию о самолетах"""
         if self.__aero_list:
             str_plane = ""
@@ -37,7 +37,7 @@ class PlaneInfo:
         else:
             return ""
 
-    def sort_by_speed(self, speed_limit: int | float = None)->list:
+    def sort_by_speed(self, speed_limit: int | float = None) -> list:
         """Сортировка по скорости от большего к меньшему"""
         if not self.__aero_list:
             return []
@@ -48,11 +48,11 @@ class PlaneInfo:
             return set_speed
 
         else:
-            minimum = [x for x in clear_list if x.speed > float(speed_limit)]
+            minimum = [x for x in clear_list if float(x.speed) > float(speed_limit)]
             set_speed = sorted(minimum, key=lambda x: x.speed, reverse=True)
             return set_speed
 
-    def sorted_by_height(self, limit_height: int | float = None)->list:
+    def sorted_by_height(self, limit_height: int | float = None) -> list:
         """Сортирует по высоте от большего к меньшему"""
         if not self.__aero_list:
             return []
@@ -63,6 +63,6 @@ class PlaneInfo:
             return set_height
 
         else:
-            minimum = [x for x in clear_list if x.height > float(limit_height)]
+            minimum = [x for x in clear_list if float(x.height) > float(limit_height)]
             set_height = sorted(minimum, key=lambda x: x.height, reverse=True)
             return set_height
